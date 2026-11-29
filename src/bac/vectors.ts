@@ -29,11 +29,13 @@
 
 /* ── SHA-1, FIPS 180-4 ────────────────────────────────────────────────────── */
 
-export const SHA1_SOURCE = 'FIPS PUB 180-4, Secure Hash Standard';
+export const SHA1_SOURCE =
+  'FIPS PUB 180-4, Secure Hash Standard (algorithm); RFC 3174 §7.3 (known-answer vectors)';
 
 /**
- * The two short-message known answers from FIPS 180-4's own examples, plus the
- * one-million-character case from the same document.
+ * The two short-message known answers printed in RFC 3174 §7.3, plus its
+ * one-million-character case. FIPS 180-4 specifies the SHA-1 algorithm; the
+ * RFC is the source for these particular expected digests.
  */
 export const SHA1_KAT: readonly { readonly message: string; readonly digest: string }[] = [
   { message: 'abc', digest: 'A9993E364706816ABA3E25717850C26C9CD0D89D' },
@@ -44,7 +46,7 @@ export const SHA1_KAT: readonly { readonly message: string; readonly digest: str
 ];
 
 /**
- * SHA-1 of one million repetitions of 'a' (FIPS 180-4's third example).
+ * SHA-1 of one million repetitions of 'a' (RFC 3174 §7.3, test 3).
  *
  * Kept because it is the only published case that drives the compression
  * function over many blocks and forces the 64-bit length field past one byte —

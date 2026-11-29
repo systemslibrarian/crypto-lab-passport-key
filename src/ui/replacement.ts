@@ -108,6 +108,25 @@ function build(): HTMLElement[] {
     el(
       'div',
       { class: 'card' },
+      el('h3', { text: 'The current ICAO transition' }),
+      el(
+        'p',
+        {},
+        'Doc 9303 Part 11 Amendment 2 requires PACE for newly issued documents from ' +
+          '1 January 2027, PACE-only issuance from 1 January 2028, and the withdrawal of ' +
+          'all BAC-capable documents by 2038. These are issuance and circulation deadlines, ' +
+          'not a claim about any one country’s document today.'
+      ),
+      el(
+        'p',
+        {},
+        'For PACE, the Machine Readable Zone (MRZ) is the required password source; a ' +
+          'Card Access Number (CAN) is an optional alternative when the document provides one.'
+      )
+    ),
+    el(
+      'div',
+      { class: 'card' },
       el('h3', { text: 'Where to see a password-authenticated key exchange actually run' }),
       el(
         'ul',

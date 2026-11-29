@@ -447,8 +447,10 @@ function renderSession(handshake: Handshake): HTMLElement {
       el(
         'p',
         {},
-        'These session keys are strong: 128 bits of fresh random material, independent of ' +
-          'anything printed. But they were agreed under K_Enc and K_MAC — and whoever ' +
+        'The session seed contains 128 bits of fresh random material, independent of ' +
+          'anything printed. That seed length is not by itself a security-strength claim: ' +
+          'the resulting keys inherit the limits of the selected algorithms, including legacy TDEA here. ' +
+          'They were agreed under K_Enc and K_MAC — and whoever ' +
           'recorded the exchange can recover those from the printed data, decrypt E_IFD and ' +
           'E_IC, read K.IFD and K.IC straight out of the plaintext, and XOR them. Fresh ' +
           'randomness does not help when the channel protecting it is the weak part.'

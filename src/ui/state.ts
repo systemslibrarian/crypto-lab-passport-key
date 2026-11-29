@@ -31,11 +31,11 @@ export function currentDocument(): PrintedData {
 
 /** Whether the document on the table is still ICAO's specimen. */
 export function isSpecimen(): boolean {
-  return (
-    document_.documentNumber === SPECIMEN.documentNumber &&
-    document_.dateOfBirth === SPECIMEN.dateOfBirth &&
-    document_.dateOfExpiry === SPECIMEN.dateOfExpiry
-  );
+  // Compare the normalized string that is actually hashed. A learner may type
+  // the Appendix D number as `l898902c` (case-insensitive and without its
+  // trailing filler); that is the same MRZ_information and must retain the
+  // worked-example controls.
+  return keysFromPrintedData(document_).info.value === keysFromPrintedData(SPECIMEN).info.value;
 }
 
 export function setDocument(data: PrintedData): void {
@@ -60,8 +60,8 @@ export function currentKeys(): KeysFromPrintedData {
 /**
  * A random fictional document.
  *
- * Invariant 2 again: the only two ways to get data into this page are the
- * ICAO specimen and this generator. The document number is two letters and
+ * The generator is one synthetic route; learners may also type their own
+ * fictional values in the editor. The document number is two letters and
  * seven digits, which is a shape rather than any issuer's scheme — the page
  * says as much, because a generator that imitated a real numbering scheme
  * would be making a claim this lab explicitly does not make.

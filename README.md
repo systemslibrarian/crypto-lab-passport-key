@@ -34,9 +34,10 @@ handshake and recovering the dates from the recorded bytes alone.
 
 **Not production software — a teaching demo.** SHA-1 is collision-broken, single DES fell to
 exhaustive search in 1998, two-key 3DES is limited by a meet-in-the-middle attack and NIST
-disallowed TDEA for new applications after 2023. Nothing here is constant-time. **No real
-document data is used, asked for, stored or transmitted:** the specimen is ICAO's own
-fictional Utopian passport, and the only other input is a random fictional generator.
+disallowed TDEA for new applications after 2023. Nothing here is constant-time. **Do not enter
+real document data.** The page starts with ICAO's fictional Utopian specimen; learners may use
+the fictional generator or manually enter fictional values. The current values live only in
+page memory, are not transmitted or persisted, and disappear on reload.
 
 ### What it does NOT prove
 
@@ -112,8 +113,9 @@ every recorded session open to an offline search.
 
 Specifically:
 
-- **The derivation has no salt and no work factor.** One SHA-1 call turns 24 printed
-  characters into both keys. A candidate costs two SHA-1 compressions and seven DES block
+- **The derivation has no salt and no work factor.** One SHA-1 call turns the 24 printed
+  characters into a 16-byte seed; two purpose-separated derivations, using counters 1 and 2,
+  then produce the encryption and MAC keys. A candidate costs two SHA-1 compressions and seven DES block
   operations, which is why a browser tab manages tens of thousands of guesses a second. A
   salt would not have helped much either: it would have to be printed on the document too.
 - **The standard's own caution.** Appendix A puts the maximum strength at "approximately 56
@@ -144,6 +146,12 @@ why: Basic Access Control's "limitations are inherent to the design of the proto
 symmetric ('secret key') cryptography", and PACE "employs asymmetric cryptography to
 establish session keys, whose strength is independent of the entropy of the used password".
 Appendix A also records that Basic Access Control "is implemented in almost every eMRP".
+
+Amendment 2 sets a transition schedule: PACE is required for documents newly issued from
+**1 January 2027**, issuance becomes **PACE-only on 1 January 2028**, and all BAC-capable
+documents are to be out of circulation by **2038**. For PACE, the MRZ is the required password
+source and a Card Access Number (CAN) is an optional alternative. These are ICAO transition
+requirements, not claims about the mechanism in any particular country's current document.
 
 Edition and amendments actually consulted for this lab: **Eighth Edition, 2021**, the
 consolidated version carrying Amendment 1 (14 June 2024) and Amendment 2 (23 February 2026);
@@ -206,7 +214,8 @@ repository's modules — before it was written down.
 
 | Vectors | Source | File |
 |---|---|---|
-| SHA-1 known answers, incl. the one-million-character case | FIPS PUB 180-4 | `src/bac/sha1.test.ts` |
+| SHA-1 algorithm | FIPS PUB 180-4 | `src/bac/sha1.ts` |
+| SHA-1 known answers, incl. the one-million-character case | RFC 3174 §7.3 | `src/bac/sha1.test.ts` |
 | SHA-1 agrees with `crypto.subtle.digest` on 200 random inputs and at every padding boundary | differential | `src/bac/sha1.test.ts` |
 | DES single-block vector, and parity-bit independence | FIPS PUB 46-3 | `src/bac/des.test.ts` |
 | The fast path agrees with a literal bit-walk of the printed tables | differential | `src/bac/des.test.ts` |

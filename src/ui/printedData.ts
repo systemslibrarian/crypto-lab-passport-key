@@ -60,8 +60,8 @@ function build(): HTMLElement[] {
       el(
         'p',
         {},
-        'Eleven characters do all the work: a nine-character document number, a six-digit ' +
-          'date of birth and a six-digit date of expiry, each followed by a check digit. ' +
+        'Twenty-four characters do all the work: a nine-character document number, a six-digit ' +
+          'date of birth and a six-digit date of expiry, each followed by its check digit. ' +
           'The holder’s name, their nationality and their sex are printed right beside ' +
           'them and reach the key derivation not at all.'
       )
