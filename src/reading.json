@@ -1,0 +1,10 @@
+[
+  {
+    "doi": "10.17487/RFC3174",
+    "citation": "D. Eastlake 3rd, P. Jones. US Secure Hash Algorithm 1 (SHA1). RFC 3174, 2001.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "Historical SHA-1 component",
+    "note": "The historical SHA-1 function description used as component background; an Informational RFC."
+  }
+]

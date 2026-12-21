@@ -1,0 +1,29 @@
+{
+  "checkedUtc": "2026-12-21T15:00:30.261684+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC3174",
+      "crossrefDoi": "10.17487/rfc3174",
+      "title": "US Secure Hash Algorithm 1 (SHA1)",
+      "crossrefTitle": [
+        "US Secure Hash Algorithm 1 (SHA1)"
+      ],
+      "authors": [
+        "D. Eastlake 3rd",
+        "P. Jones"
+      ],
+      "editors": [],
+      "year": 2001,
+      "publisher": "RFC Editor",
+      "venue": "RFC 3174",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/rfc/rfc3174.html",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC3174",
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "citation": "D. Eastlake 3rd, P. Jones. US Secure Hash Algorithm 1 (SHA1). RFC 3174, 2001.",
+      "catalogSearchNote": "No matching row returned by DOI and defining-title searches over both bounded halves of the catalog. Publisher metadata verified; catalog identity remains unresolved."
+    }
+  ]
+}
