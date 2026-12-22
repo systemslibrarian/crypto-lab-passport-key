@@ -1,9 +1,16 @@
 import { defineConfig, configDefaults } from 'vitest/config';
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 // base must match the GitHub Pages project subpath:
 // https://systemslibrarian.github.io/crypto-lab-passport-key/
 export default defineConfig({
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ directory: 'python', fileName: 'passport-key-python-kit.zip', prefix: 'passport-key-python-kit' }),
+  ],
   base: '/crypto-lab-passport-key/',
+  build: { target: 'es2022' },
   worker: {
     // The offline search runs in a module worker, bundled as an ES module so it
     // can `import` the real src/bac/ modules. The worker therefore searches

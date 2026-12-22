@@ -9,3 +9,4 @@ chat.md
 _MASTER-TEMPLATE.md
 CRYPTO-LAB-TEMPLATE*.md
 .DS_Store
+__pycache__/

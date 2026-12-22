@@ -1,0 +1,508 @@
+{
+  "recordedAt": "2026-12-22T04:15:38.879Z",
+  "testFile": "src/challenge/bac-session.test.ts",
+  "sourceSha256": "91c7d8819684395de73873f0350bced56da514f270e5f8f267dc6737f4fb88e7",
+  "baselineArtifactSha256": "987b2a71348ccf87e0f372499ec0f8b557cdf88af4871a95af03a262319722c4",
+  "restoredArtifactSha256": "987b2a71348ccf87e0f372499ec0f8b557cdf88af4871a95af03a262319722c4",
+  "mutations": [
+    {
+      "name": "the checksum is not needed",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "2b3ed6b3e9fab393069d13dd913485ce70bd3372faf5a06a54f8d4cfe483862c",
+      "failedTest": "needs both keys, and decides 15 answers like the outside computation"
+    },
+    {
+      "name": "the decrypted message is not needed",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "633451fa830fc2359c421b8c1597ca03309c00da13d377344a0d485d99c40c5d",
+      "failedTest": "needs both keys, and decides 15 answers like the outside computation"
+    },
+    {
+      "name": "one right key is enough",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "d6073619db9c79798e5beb135b1fca9a56c99bef02bbbebb50afc99c888ea9e2",
+      "failedTest": "needs both keys, and decides 15 answers like the outside computation"
+    },
+    {
+      "name": "every checksum counts as right",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "852d8ecd9bb2c58338027755c41f3738fb20bc30de49182ac19c3966b362cba8",
+      "failedTest": "needs both keys, and decides 15 answers like the outside computation"
+    },
+    {
+      "name": "every message counts as opened",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "966d87a7b5d9a9d263aa454d66a1000c6ecfa95e204d8cd216a6feaf8cd37d91",
+      "failedTest": "needs both keys, and decides 15 answers like the outside computation"
+    },
+    {
+      "name": "the checksum is tested with K_Enc",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "ae687ff85cfb5e37aae08228769768d8461d47ad698bc5ceb8f38c843f5973c0",
+      "failedTest": "needs both keys, and decides 15 answers like the outside computation"
+    },
+    {
+      "name": "the message is opened with K_MAC",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "f3e65f2404bdfa60bff32de1e34a3cab1b7a2fe4cbd8b2a5a7735353b8fc0e22",
+      "failedTest": "needs both keys, and decides 15 answers like the outside computation"
+    },
+    {
+      "name": "the first part of the message is compared",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "034ec17a57c2ecfb73923b873e6b31840b58f08301d88680b8985b1c047cc24a",
+      "failedTest": "needs both keys, and decides 15 answers like the outside computation"
+    },
+    {
+      "name": "only seven bytes of the checksum are compared",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "91301543af6167515fed274b54e592d0d4de2d918f265ac02737d3749927324e",
+      "failedTest": "compares all eight bytes of the checksum and of RND.IC"
+    },
+    {
+      "name": "only seven bytes of RND.IC are compared",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "207b8a91a74cce52c015c8420c6b934f101c90a1f2ccf6daf93fa9ca8913e884",
+      "failedTest": "compares all eight bytes of the checksum and of RND.IC"
+    },
+    {
+      "name": "the two keys of the answer change places",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "73d529c3e882a076cdd6c35b3d39aab20b0e1e453d2a53a71c2001ed9a924320",
+      "failedTest": "the lab derives the same keys and records the same message"
+    },
+    {
+      "name": "the result is not passed on",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "bf8857e06cf8ec3e945db7936c187cfcd8372781c65e302e7a009b206c0d5a66",
+      "failedTest": "needs both keys, and decides 15 answers like the outside computation"
+    },
+    {
+      "name": "every game has the same document number",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "af84320db53a3726c9ed2c4bcbbf827e5c530c4bbc6d4e6e10f4515b3fadbff2",
+      "failedTest": "every part of the document changes, and every value is possible"
+    },
+    {
+      "name": "the digit 9 is never used",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "1360a058b6d8d21171fd32eadb46544a91ccee0e28663d2a0608c329089bd10c",
+      "failedTest": "every part of the document changes, and every value is possible"
+    },
+    {
+      "name": "the document number does not say that it is a specimen",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "340fd20a42fbfe4100e8be93aa5da66001efe7b8bf27e2d14ac35ad02e99cac1",
+      "failedTest": "every part of the document changes, and every value is possible"
+    },
+    {
+      "name": "every holder is born on 1 January",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "0f61ae91541529dbda07ed640853c54cdf70a583ccd22432108c289c6bddea36",
+      "failedTest": "every part of the document changes, and every value is possible"
+    },
+    {
+      "name": "every holder is born in the same year",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "9a59a8dfd1cfd67cf35511c81fb5abacd46ba64fd0a19fb88029ab307457e6cd",
+      "failedTest": "every part of the document changes, and every value is possible"
+    },
+    {
+      "name": "every document expires in the same year",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "98270af1e728add5a371f38b488a932f3bae45a4ba2b107c2ca5e8fb05f2d3fd",
+      "failedTest": "every part of the document changes, and every value is possible"
+    },
+    {
+      "name": "the last year is never used",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "8f8b428f2413c9b7b019249e2bb85c5d4bbf6dc2d02c318c76088514337770b0",
+      "failedTest": "every part of the document changes, and every value is possible"
+    },
+    {
+      "name": "no document expires in December",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "0cc6c93c9feda0c638cb875e99658ad1ba8fb43b532015946abfa53515b74598",
+      "failedTest": "every part of the document changes, and every value is possible"
+    },
+    {
+      "name": "every document expires on the first day of a month",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "676e24ff4a003b451258f0d66411c6a2c47aadd62bf4fa13df57bf2c8a2d2d23",
+      "failedTest": "every part of the document changes, and every value is possible"
+    },
+    {
+      "name": "some values are more likely than others",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "008f6c71cf1636b950876030af5e1829a94860d703ed140338528d7c41701592",
+      "failedTest": "random numbers that would make some values more likely are thrown away"
+    },
+    {
+      "name": "every game has the same document",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "2048280468e2059ef5eba2bd920b4a060a718716766b78fb7d25df1a8fbdaffa",
+      "failedTest": "every game has a new document and new random values in the message"
+    },
+    {
+      "name": "the chip always sends the same RND.IC",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "676f14c638d41f00e7b42875c3ae18e19c8c82721f8b782dc5c341bc7546696f",
+      "failedTest": "every game has a new document and new random values in the message"
+    },
+    {
+      "name": "the reader always sends the same RND.IFD",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "490a8718dd2c96ea423a67e4129854535d7554cd08902adc51f9bd74aec9a785",
+      "failedTest": "every game has a new document and new random values in the message"
+    },
+    {
+      "name": "the reader always sends the same K.IFD",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "0350f6e89c36ac95db0665f28bc248f4e56ea0a92d32b5d6418400460eb5b767",
+      "failedTest": "every game has a new document and new random values in the message"
+    },
+    {
+      "name": "the message is made with the keys of another document",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "45349a9f5cdd4cddfd07b8f6826a3bbdf592fe7c9215c00d6649cf64cf1fd658",
+      "failedTest": "the lab derives the same keys and records the same message"
+    },
+    {
+      "name": "info() gives the date of birth away",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "e3417e2cfa95538ffcdded21f8ef34ffa7ac8e5fb46b3cd1641f499e8e7a9578",
+      "failedTest": "info() gives the known facts and the recorded message, and nothing else"
+    },
+    {
+      "name": "info() gives a key away",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "8b0731dc86202fa0fb55c3dd8a1be7e976c2388c5d163f3cca5d703f18c565c7",
+      "failedTest": "info() gives the known facts and the recorded message, and nothing else"
+    },
+    {
+      "name": "the year of birth is wrong",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "8035ba4283da8928f9ccbd6cbf1dfd367cfa68bc600318314a3b1dbe35dcc9e7",
+      "failedTest": "info() gives the known facts and the recorded message, and nothing else"
+    },
+    {
+      "name": "the year of expiry is wrong",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "bb86744507ee844256dc417feae198ecf62dc0f8c90c918aad7ad2445f28b40f",
+      "failedTest": "info() gives the known facts and the recorded message, and nothing else"
+    },
+    {
+      "name": "the day of expiry is given as the month",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "6e29f8b930eb6c088b8f1f5ab1cb0abf378477ae944fb85ec127c652b125b73b",
+      "failedTest": "info() gives the known facts and the recorded message, and nothing else"
+    },
+    {
+      "name": "RND.IC is replaced by the checksum",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "e2805186ed3424f71e68824e09d2093e4cef74be69d6c41fc69589fa2d9d5e4d",
+      "failedTest": "info() gives the known facts and the recorded message, and nothing else"
+    },
+    {
+      "name": "the end of E_IFD is missing",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "0c4abb59c3559847da7607e08a4cbbb7c4ea9687cd1825cbbb50df1408119782",
+      "failedTest": "info() gives the known facts and the recorded message, and nothing else"
+    },
+    {
+      "name": "the end of M_IFD is missing",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "2340e8ed05c63f29343784c710f81fbc118a5683b23542ae75a671ba4f8f944b",
+      "failedTest": "info() gives the known facts and the recorded message, and nothing else"
+    },
+    {
+      "name": "a program can change the recorded RND.IC",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "9eed2837d352622590c9d08b6b0ec9b94a3e92f77330e7b2145c06d582398431",
+      "failedTest": "a program cannot change the values of the game"
+    },
+    {
+      "name": "a program can change the recorded E_IFD",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "7f710bc76c88fed5d32af079f7a69613c8b35a0f86d0027949dd7401a7c4fd12",
+      "failedTest": "a program cannot change the values of the game"
+    },
+    {
+      "name": "a program can change the recorded M_IFD",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "dafd39e134bc0c0dc896ab82138e73c62dc933c1a8afa289fe43a57bf43769b7",
+      "failedTest": "a program cannot change the values of the game"
+    },
+    {
+      "name": "only the first key gets a checksum",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "b1617653ac0f8deea28dcbf49b2d5b3d7f3be578efb0cb69fc15b29a757867c9",
+      "failedTest": "check digits, Triple-DES and the retail MAC agree"
+    },
+    {
+      "name": "the checksums come back in the wrong order",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "ab2fb378ceccd6ac895f656be13864f71b64c71593a7f78f9405c17e6348d5fb",
+      "failedTest": "check digits, Triple-DES and the retail MAC agree"
+    },
+    {
+      "name": "decrypt() changes nothing",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "992966c34c0acc0411848fe23e28b5bfb02b9abeb5e9b6d9bcba1c527af99d9f",
+      "failedTest": "check digits, Triple-DES and the retail MAC agree"
+    },
+    {
+      "name": "more calls than the page says",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "ab6389b9c39b2e66ab178f33fae565aaae642b256c54af8bb0798d3342aed534",
+      "failedTest": "has the limits that the page and the kit state"
+    },
+    {
+      "name": "larger batches than the page says",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "c62fd169ad2e57f7f40bc6d89ddb22f828679fe43ef71e97c9987faecd89fdee",
+      "failedTest": "has the limits that the page and the kit state"
+    },
+    {
+      "name": "longer messages than the page says",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "2f5e3ccf30c40918eecfea389722d0c57037c1303467b1c5d1fccbcd31028147",
+      "failedTest": "has the limits that the page and the kit state"
+    },
+    {
+      "name": "shorter keys than the page says",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "8fddaa5a9a713c97a245b19a933fa8abdcbeabde970129cff481399de4058916",
+      "failedTest": "has the limits that the page and the kit state"
+    },
+    {
+      "name": "one key is a whole answer",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "b2c091574ba27316a514290f09d2212a786ff471459e15b4e0d0ae28e146c140",
+      "failedTest": "has the limits that the page and the kit state"
+    },
+    {
+      "name": "years of birth that the kit does not have",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "b80f47a57c8b11227d8555f368af6f694d33a3ba796235be3df9de734577f470",
+      "failedTest": "has the limits that the page and the kit state"
+    },
+    {
+      "name": "years of expiry that the kit does not have",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "54c6e836659b71896c302823e745a51e83fdf4bc680014c5d588939d41f09d89",
+      "failedTest": "has the limits that the page and the kit state"
+    },
+    {
+      "name": "the smallest search is stated wrongly",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "2f843bdc73f3520a63d66801749fd1066e0d5576aa07e32fb5cb5c4ea06cc483",
+      "failedTest": "leaves 10,220 to 11,346 pairs of dates open, far fewer than any row of exhibit 4"
+    },
+    {
+      "name": "the largest search is stated wrongly",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "0b054381e65c0970b0593fe1c02cf7f44ee1fb22465d37d1fe2870bbd71366bc",
+      "failedTest": "leaves 10,220 to 11,346 pairs of dates open, far fewer than any row of exhibit 4"
+    },
+    {
+      "name": "the pairs of dates are counted wrongly",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "81fd100e39151c7fdff007d7772910bd74f5c17c84752abbb5fd7fa080a03a45",
+      "failedTest": "leaves 10,220 to 11,346 pairs of dates open, far fewer than any row of exhibit 4"
+    },
+    {
+      "name": "the call limit is not used",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "1feca960c22859ff3a3509c33b652d64c25a656a8e67b96abe91ea9ced5f96a2",
+      "failedTest": "allows 256 calls in one game, all helpers together"
+    },
+    {
+      "name": "info() takes an argument",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "dd571749c68efec66862fbcee7dbf1d53f17d7bbf23f4b856f96bc7a5cd7942f",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "info(None) is refused",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "9a73ccb7c08e756538a6250c23c370edc8e14eb32f4714c6a44dbfc500ca6f74",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "retail_mac() takes any number of arguments",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "fb4c2bda41c2d853ee333979fefe9f778709aaf8b24747758e3b71a6e3c87674",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "one key instead of a list gets the wrong explanation",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "29a7cea86b25a82079bdaddc695412d75f8e27335e22f2a1d74a27cb15a992c5",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "an empty batch is allowed",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "c0d319a401d44957700e63f2d109780998e15c11b1d8638d97419025d91d6ff9",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "the batch limit is not used",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "f9a2596d93bc600c99e52f84fee593903121c01fe57012689841163222e6a808",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "the largest batch is refused",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "088983ccf298271f04144d001ebbdfd4fc5076f5d7f7ddb26fd5a0e68a5acd65",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "only the first key is checked",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "5b9fe4fc1e04c9806aef099db82ea7a591b0bfb13b05f944372610338883e9e5",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "keys of any length are allowed",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "2d514b31a71519c85f97971a14b59e6367b78301ed51ea841e8bad505dcd5544",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "text is allowed as a key",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "29cb74d7829843c5d70148f1cc810cced221a930de544a3e05698a2b9fe03755",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "decrypt() takes any number of arguments",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "aa3cf4504875383054e7e726259492ff0d3b087d7d3a6343b03e57e288e92d23",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "a wrong key for decrypt() gets the wrong explanation",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "e1c1f2fc32a2e8a68aaca106b8e2a54235167f5583b5287116250670c045c32d",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "text is allowed as a message",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "1bb980b0799cfeccef6791facf5fbf7640d7cdcfe13fb827e1e2ec31139a1cd3",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "an empty message is allowed",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "8e732a0eec398443fd8f1134eb787ee437e5c11856228e42382d553e28592231",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "messages of any length are allowed",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "74f79fe960da74846f420ed43169859f3d0525703f4ee316863be61156a999ba",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "the longest message is refused",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "06e9eaf6b25c6987e359d125fcdc06020c1520e6e7465507f4336e32c1c7dcb9",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "part of a block gets the wrong explanation",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "12416161aa778581ca987be5be48c6dbb62c4b9a4c4d45ab2c6ca9d4491d88fb",
+      "failedTest": "unusual calls are answered or refused as the table in the fixture says"
+    },
+    {
+      "name": "an answer of the wrong type gets the wrong explanation",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "daf97b76b6587ab2c81bdc3f9aa1f7ed76f0b40a60273ccf8ad51484db6348c8",
+      "failedTest": "an answer with a wrong type or a wrong length is an error"
+    },
+    {
+      "name": "answers of any length are allowed",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "c4c607f424184c978eedf57e248d4fb5f9baa2b4a5ec4e3469da2d581ebb7681",
+      "failedTest": "an answer with a wrong type or a wrong length is an error"
+    },
+    {
+      "name": "long answers are allowed",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "131ef7a57a08b4f290335883c6d8031ee7a6895ec169b407294e831f4bbbf3a9",
+      "failedTest": "an answer with a wrong type or a wrong length is an error"
+    },
+    {
+      "name": "a win is explained as a loss",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "2ff106658b754ff946b8adc2a8c4bbeb05e72969c763fc2476de009821f07089",
+      "failedTest": "says in plain words what happened"
+    },
+    {
+      "name": "a right K_MAC is not mentioned",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "562cfe1cbf2723f0b98599a352697207a77a283e922fb7c21ca49413de0854d4",
+      "failedTest": "says in plain words what happened"
+    },
+    {
+      "name": "a right K_Enc is not mentioned",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "f418188532a8de88bc94d3b3ab4b0480b424eeefc1a5ddde451e68935db06fe2",
+      "failedTest": "says in plain words what happened"
+    },
+    {
+      "name": "the counters 1 and 2 change places in the explanation",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "0ce590eb20660bcc70f23ed431132269d067f6dc8401c7c52f1f9f4277f54322",
+      "failedTest": "says in plain words what happened"
+    },
+    {
+      "name": "the two dates change places in the explanation",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "85e3a60a417180e3888e6b98229aa42f9a16157a6216893faa06811f21bcff1b",
+      "failedTest": "says in plain words what happened"
+    },
+    {
+      "name": "the right keys change places in the record",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "b62eb554fe0bcd1076cd236082962b559298231ad4b8d3559a60b9177d54a083",
+      "failedTest": "shows the hidden values after the game"
+    },
+    {
+      "name": "the returned keys change places in the record",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "9b105bab23f564b202732b268233d80aca36a90eb38eaef40be94f5428f02ba8",
+      "failedTest": "shows the hidden values after the game"
+    },
+    {
+      "name": "the record says that a wrong K_MAC was right",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "839f8cdb8af6fceaf79a3909bc72c5d1a6c3570f7f93c0d9f51d257a8d62c8af",
+      "failedTest": "shows the hidden values after the game"
+    },
+    {
+      "name": "the record hides that K_Enc was right",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "32d472aa0f3e5bd9f883587dbc062bc451c1a44ea07b538e2f1afeb789d0ab35",
+      "failedTest": "shows the hidden values after the game"
+    },
+    {
+      "name": "the record states a wrong number of pairs",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "197e9a101239bba6846cf69acc13356bdc44d0dc1c131df651975837b73df8e0",
+      "failedTest": "shows the hidden values after the game"
+    },
+    {
+      "name": "the record decrypts with the wrong key",
+      "file": "src/challenge/bac-session.ts",
+      "artifactSha256": "c9fe3651f8981d11863ad6ca0920b6032909c3d675976f370e58d911c6a7245c",
+      "failedTest": "shows the hidden values after the game"
+    }
+  ],
+  "allKilled": true
+}

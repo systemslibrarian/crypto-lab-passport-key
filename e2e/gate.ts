@@ -281,7 +281,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // ── The page really rendered ────────────────────────────────────────────
   await expect(page.locator('main')).toHaveCount(1);
-  await expect(page.locator('.tab-btn')).toHaveCount(6);
+  await expect(page.locator('.tab-btn')).toHaveCount(7);
   await expect(page.locator('h1')).toHaveCount(1);
 
   // The shared skip link points at an id that exists. axe's skip-link rule is
@@ -315,6 +315,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
     await expect(page.locator(`#panel-${id}`)).toBeHidden();
     await expect(page.locator(`#panel-${id}`)).toBeEmpty();
   }
+  await expect(page.locator('#panel-challenge')).toBeHidden();
+  await expect(page.locator('#challenge')).toBeEmpty();
 
   // ── The shipped defaults, as SHAPES ─────────────────────────────────────
   // A 24-character MRZ_information string and three well-formed MRZ fields are
@@ -955,4 +957,19 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await page.getByRole('tab', { name: /The Printed Data/ }).focus();
   await scanAt('the active tab focused');
+
+  // ── The Challenge ───────────────────────────────────────────────────────
+  // Every folded part open, once with a finished batch and once with a run that stopped on an error.
+  await openTab(page, /^Challenge$/, '#panel-challenge');
+  await scanAt('Challenge: as it opens, with the starter program');
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge: a finished batch');
+  await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: a run that stopped on an error');
 }

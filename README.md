@@ -32,6 +32,9 @@ keys are derived from a document number and two dates, so **a recording of one h
 an offline test oracle for the printed data**. The lab demonstrates that by recording a
 handshake and recovering the dates from the recorded bytes alone.
 
+In the **Challenge**, students write that search themselves in Python. They receive one recorded
+message of an invented document and must return its two keys.
+
 **Not production software — a teaching demo.** SHA-1 is collision-broken, single DES fell to
 exhaustive search in 1998, two-key 3DES is limited by a meet-in-the-middle attack and NIST
 disallowed TDEA for new applications after 2023. Nothing here is constant-time. **Do not enter
@@ -77,6 +80,60 @@ The page states its own limits, and the claims suite asserts that it does:
    in two seconds.
 6. **What Replaced It** — PACE, named and cited, not built. With the one sentence that
    matters: session keys "whose strength is independent of the entropy of the used password".
+7. **Challenge** — write your own offline search in Python, run it in the page, and measure how
+   often it finds both keys over fresh games.
+
+## Challenge: Find the Document Keys in Python
+
+The [Challenge tab](https://systemslibrarian.github.io/crypto-lab-passport-key/#challenge) lets
+students write and run Python in the page. It has one exercise, at intermediate level.
+
+Every game invents a new document and records one new message. The documents are specimens, which
+means invented examples and not real passports. Every document number starts with `SPEC`.
+
+| | |
+| --- | --- |
+| **The program receives** | the document number, the year of birth, the year and month of expiry, the chip's challenge RND.IC, the encrypted message E_IFD and its checksum M_IFD |
+| **It must find** | the day and month of birth and the day of expiry, by testing guesses on the recording |
+| **It must return** | 32 bytes: K_Enc (16 bytes), then K_MAC (16 bytes) |
+
+A game is won only when both keys are right:
+
+- K_MAC gives the recorded checksum M_IFD.
+- K_Enc decrypts E_IFD to a message that contains RND.IC in its place.
+
+Python has SHA-1 but no DES, so the game offers two helpers: `retail_mac()` calculates the checksum
+of a message for up to 1,000 keys at once, and `decrypt()` decrypts with one key. They compute only
+with what the program sends, and they hold no secret. A program may make 256 calls in one game.
+
+**The search is small on purpose.** 10,220 to 11,346 pairs of dates are possible in one game, because
+the game tells the program most of the printed data. The last of the five reference points in
+exhibit 4 has 133,590 possibilities. With an unknown document number of nine digits, ICAO's formula
+there gives about 1.3 × 10^17, which is more than ten million million times as many as in the game.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval.
+Predicted results:
+
+- The worked solution wins every game. The starter wins none.
+- The same program without the check digits wins none, because it hashes 21 characters instead of 24.
+- A program that guesses one pair of dates wins about 1 game in 11,000. One that tests only the first
+  1,000 pairs wins about 9 games in 100.
+
+The browser tests run the solution, the starter and the program without check digits, and require
+exactly these results.
+
+An exception, a wrong return type or a timeout stops the run as an error and is never counted as a
+win. The result is about this game. It does not say how long a search takes for a real document.
+Exhibit 6 names PACE as the replacement but does not build it, so the Challenge does not run PACE either.
+
+The key derivation, the handshake, the checksum and the decryption are the same code that the
+exhibits use, in `src/bac/`. The rules of the game are in `src/challenge/bac-session.ts`. Python runs
+in the browser with Pyodide, which is served from this site and is loaded only when you first run a
+program.
+
+**Python kit.** The panel links to `passport-key-python-kit.zip`, which plays the same game on your
+own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/),
+with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -172,12 +229,13 @@ account at that date.
 ```sh
 npm install
 npm run dev            # http://localhost:5173/crypto-lab-passport-key/
-npm test               # the Vitest suite
+npm test               # the Python kit tests and the Vitest suite
 npm run build          # typecheck + production build
 npm run test:a11y      # the WCAG A/AA gate against the production build
 npm run test:claims    # the claims suite
 npm run test:e2e:all   # both, plus the functional flows
 npm run mutate         # the mutation runner (see Build & Verify)
+npm run test:challenge-mutations   # proves that the Challenge tests notice a broken rule
 ```
 
 ICAO publishes Doc 9303 free of charge. It is **not** included in this repository and must
@@ -202,9 +260,10 @@ reproduced below, as test data.
 
 ## Build & Verify
 
-Vite + TypeScript, static, no backend. **159 Vitest tests** across eight files and **60
-Playwright tests** (the WCAG gate at two viewports, a 44-test claims suite, and functional
-flows at desktop and phone width).
+Vite + TypeScript, static, no backend. **180 Vitest tests** across ten files, 19 of them for the
+Challenge, **17 tests for the Python kit**, and **77 Playwright tests** (the WCAG gate at two
+viewports, a 44-test claims suite, 17 tests for the Challenge that run real Python in the page, and
+functional flows at desktop and phone width).
 
 Every published value was read from its primary source and then reproduced by computation
 twice — once by a from-scratch program written for the purpose, and again by this
@@ -254,6 +313,15 @@ rather than an assertion is reported INCONCLUSIVE instead of counted. A patch th
 compile is DOES NOT BUILD and is never a kill. **14 of 14 are killed**, including the two
 that §4.1d requires of the negative claim itself. The runner found three defects in the
 tests rather than the lab — see `MUTATIONS.md`.
+
+**The Challenge** has its own runner, `npm run test:challenge-mutations`. It applies **83
+deliberate mistakes** in the rules of the game, one at a time. Each one changes the production build
+and makes a named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
+`python/fixtures/bac-session.json` holds the keys, messages and verdicts that the page and the Python
+kit must both reproduce. It contains published values from ICAO Doc 9303 Appendix D and NIST's CAVP.
+The new values were computed with OpenSSL and Python's `hashlib`, not with this lab's code or the
+kit's code. The file also has a table of unusual calls and answers, so that the page
+and the kit decide them alike.
 
 **Playwright port:** 4247, with `--strictPort`. Chosen by checking three things rather than
 two — the catalog registry, every sibling lab's config, and what was actually listening.

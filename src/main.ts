@@ -1,7 +1,7 @@
 /**
  * Passport Key — panel wiring.
  *
- * Six exhibits as tabs. Each panel renders lazily on first activation and is
+ * Six exhibits as tabs, and the student Challenge as the last tab. Each exhibit renders lazily on first activation and is
  * hidden AND EMPTY until then, which is the property the accessibility gate
  * asserts: an empty region is exactly what a scan reports as perfectly
  * accessible, so "empty" has to be the tell that a renderer threw rather than
@@ -18,8 +18,9 @@ import { renderHandshake } from './ui/handshake';
 import { renderCounting } from './ui/counting';
 import { renderOfflineSearch } from './ui/offlineSearch';
 import { renderReplacement } from './ui/replacement';
+import { mountPassportKeyChallenge } from './student-challenge';
 
-type PanelName = 'printed' | 'keys' | 'handshake' | 'counting' | 'search' | 'pace';
+type PanelName = 'printed' | 'keys' | 'handshake' | 'counting' | 'search' | 'pace' | 'challenge';
 
 const renderers: Record<PanelName, (panel: HTMLElement) => void> = {
   printed: renderPrintedData,
@@ -28,6 +29,12 @@ const renderers: Record<PanelName, (panel: HTMLElement) => void> = {
   counting: renderCounting,
   search: renderOfflineSearch,
   pace: renderReplacement,
+  // Drawn once, like every panel here, so a student's program survives a change of tab.
+  challenge: (panel) => {
+    const mountPoint = panel.querySelector<HTMLElement>('#challenge');
+    if (!mountPoint) throw new Error('no mount point for the Challenge');
+    mountPassportKeyChallenge(mountPoint);
+  },
 };
 
 const rendered = new Set<PanelName>();
@@ -64,6 +71,30 @@ function activate(name: PanelName): void {
   ensureRendered(name);
 }
 
+/** The Challenge link and two older names for it. Links to a shared program start with #share=. */
+const CHALLENGE_HASHES = ['#challenge', '#student-adversary', '#attack-challenge'];
+const isShared = (): boolean => location.hash.startsWith('#share=');
+const withoutHash = (): string => `${location.pathname}${location.search}`;
+
+/** Opening the Challenge by hand puts #challenge in the address, and any other tab takes it out. */
+function activateByHand(name: PanelName): void {
+  if (name === 'challenge') {
+    if (location.hash !== '#challenge') history.replaceState(null, '', `${withoutHash()}#challenge`);
+  } else if (isShared() || CHALLENGE_HASHES.includes(location.hash)) {
+    history.replaceState(null, '', withoutHash());
+  }
+  activate(name);
+}
+
+/** Open the Challenge when the address asks for it. The older names become #challenge. */
+function openChallengeFromHash(): boolean {
+  if (!isShared() && !CHALLENGE_HASHES.includes(location.hash)) return false;
+  if (!isShared() && location.hash !== '#challenge') history.replaceState(null, '', `${withoutHash()}#challenge`);
+  activate('challenge');
+  requestAnimationFrame(() => panelOf('challenge').scrollIntoView({ block: 'start' }));
+  return true;
+}
+
 function names(): PanelName[] {
   return Object.keys(renderers) as PanelName[];
 }
@@ -72,7 +103,7 @@ function wireTabs(): void {
   const all = names();
   for (const name of all) {
     const tab = tabOf(name);
-    tab.addEventListener('click', () => activate(name));
+    tab.addEventListener('click', () => activateByHand(name));
     tab.addEventListener('keydown', (event: KeyboardEvent) => {
       const index = all.indexOf(name);
       let next: PanelName | null = null;
@@ -82,12 +113,13 @@ function wireTabs(): void {
       else if (event.key === 'End') next = all[all.length - 1];
       if (next === null) return;
       event.preventDefault();
-      activate(next);
+      activateByHand(next);
       tabOf(next).focus();
     });
   }
 }
 
 wireTabs();
-// The arrival state: exhibit 1 rendered, the other five hidden and empty.
-ensureRendered('printed');
+// The arrival state: exhibit 1 rendered, the others hidden and empty. A link to the Challenge opens that tab instead.
+if (!openChallengeFromHash()) ensureRendered('printed');
+window.addEventListener('hashchange', openChallengeFromHash);

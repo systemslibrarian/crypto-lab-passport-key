@@ -1,0 +1,720 @@
+{
+  "source": "NIST CAVP TECBMMT2 (two-key Triple-DES), ICAO Doc 9303 Part 11 Appendix D as reproduced in the tests of the open-source projects gmrtd and dmrtd, and new values for one specimen document",
+  "computed_with": "Python hashlib for SHA-1 and OpenSSL 3.0.13 30 Jan 2024 (openssl enc, des-ede-cbc and des-ede3-cbc) for DES, in a script that uses no code of the lab or of the kit. The published values were recomputed in the same way.",
+  "tdes": [
+    {
+      "direction": "encrypt",
+      "key": "ad192fd064b5579e7a4fb3c8f794f22a",
+      "plaintext": "13bad542f3652d67",
+      "ciphertext": "908e543cf2cb254f"
+    },
+    {
+      "direction": "decrypt",
+      "key": "b32ff42092024adf2076b9d3d9f19e6d",
+      "plaintext": "2249973fa135fb52",
+      "ciphertext": "2f3f2a49bba807a5"
+    }
+  ],
+  "check_digits": [
+    {
+      "field": "L898902C<",
+      "digit": 3
+    },
+    {
+      "field": "690806",
+      "digit": 1
+    },
+    {
+      "field": "940623",
+      "digit": 6
+    },
+    {
+      "field": "SPEC40718",
+      "digit": 1
+    },
+    {
+      "field": "880229",
+      "digit": 9
+    },
+    {
+      "field": "310630",
+      "digit": 5
+    }
+  ],
+  "icao": {
+    "document_number": "L898902C<",
+    "date_of_birth": "690806",
+    "date_of_expiry": "940623",
+    "mrz_information": "L898902C<369080619406236",
+    "k_seed": "239ab9cb282daf66231dc5a4df6bfbae",
+    "k_enc": "ab94fdecf2674fdfb9b391f85d7f76f2",
+    "k_mac": "7962d9ece03d1acd4c76089dce131543",
+    "k_enc_without_parity": "ab94fcedf2664edfb9b291f85d7f77f2",
+    "k_mac_without_parity": "7862d9ece03c1bcd4d77089dcf131442",
+    "rnd_ic": "4608f91988702212",
+    "rnd_ifd": "781723860c06c226",
+    "k_ifd": "0b795240cb7049b01c19b33e32804f0b",
+    "e_ifd": "72c29c2371cc9bdb65b779b8e8d37b29ecc154aa56a8799fae2f498f76ed92f2",
+    "m_ifd": "5f1448eea8ad90a7"
+  },
+  "game": {
+    "document_number": "SPEC40718",
+    "date_of_birth": "880229",
+    "date_of_expiry": "310630",
+    "mrz_information": "SPEC40718188022993106305",
+    "k_seed": "033c7bf243eef88741d00fbc83fc7f13",
+    "k_enc": "514f54ea5e9e295461fec89dae79a24c",
+    "k_mac": "43b50d6e577f0dd619a7b9eafb04f894",
+    "k_enc_without_parity": "514f54eb5f9e285561ffc99caf78a34c",
+    "k_mac_without_parity": "42b50d6e567e0cd719a7b9ebfa05f994",
+    "rnd_ic": "9d1c5e07b3a4f268",
+    "rnd_ifd": "31c2a97d5b80e46f",
+    "k_ifd": "e05a7741c9d2386bb41f0c93d86e2a57",
+    "e_ifd": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b",
+    "m_ifd": "31e9ff517b2e9f53",
+    "birth_year": 1988,
+    "expiry_year": 2031,
+    "expiry_month": 6,
+    "candidates": 10980
+  },
+  "retail_mac": [
+    {
+      "source": "Doc 9303 Appendix D.3, M_IFD",
+      "key": "7962d9ece03d1acd4c76089dce131543",
+      "message": "72c29c2371cc9bdb65b779b8e8d37b29ecc154aa56a8799fae2f498f76ed92f2",
+      "mac": "5f1448eea8ad90a7"
+    },
+    {
+      "source": "Doc 9303 Appendix D.3, M_IC",
+      "key": "7962d9ece03d1acd4c76089dce131543",
+      "message": "46b9342a41396cd7386bf5803104d7cedc122b9132139baf2eedc94ee178534f",
+      "mac": "2f2d235d074d7449"
+    },
+    {
+      "source": "Doc 9303 Appendix D.4, first command",
+      "key": "f1cb1f1fb5adf208806b89dc579dc1f8",
+      "message": "887022120c06c2270ca4020c800000008709016375432908c044f6",
+      "mac": "bf8b92d635ff24f8"
+    },
+    {
+      "source": "Doc 9303 Appendix D.4, first response",
+      "key": "f1cb1f1fb5adf208806b89dc579dc1f8",
+      "message": "887022120c06c22899029000",
+      "mac": "fa855a5d4c50a8ed"
+    },
+    {
+      "source": "OpenSSL",
+      "key": "43b50d6e577f0dd619a7b9eafb04f894",
+      "message": "00",
+      "mac": "b147b85ce6c84f07"
+    },
+    {
+      "source": "OpenSSL",
+      "key": "43b50d6e577f0dd619a7b9eafb04f894",
+      "message": "00010203040506",
+      "mac": "95a3f7e666e8189a"
+    },
+    {
+      "source": "OpenSSL",
+      "key": "43b50d6e577f0dd619a7b9eafb04f894",
+      "message": "0001020304050607",
+      "mac": "c0c550bf0b365111"
+    },
+    {
+      "source": "OpenSSL",
+      "key": "43b50d6e577f0dd619a7b9eafb04f894",
+      "message": "000102030405060708",
+      "mac": "cc0cc191a5bb3ab4"
+    },
+    {
+      "source": "OpenSSL",
+      "key": "43b50d6e577f0dd619a7b9eafb04f894",
+      "message": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e",
+      "mac": "5210b7951a3258bd"
+    },
+    {
+      "source": "OpenSSL",
+      "key": "43b50d6e577f0dd619a7b9eafb04f894",
+      "message": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "mac": "98db15ae96096f28"
+    }
+  ],
+  "verdicts": [
+    {
+      "case": "both keys, with parity bits",
+      "answer": "514f54ea5e9e295461fec89dae79a24c43b50d6e577f0dd619a7b9eafb04f894",
+      "k_mac_gives_m_ifd": true,
+      "k_enc_opens_e_ifd": true,
+      "decrypted_e_ifd": "31c2a97d5b80e46f9d1c5e07b3a4f268e05a7741c9d2386bb41f0c93d86e2a57",
+      "title": "Document keys recovered"
+    },
+    {
+      "case": "both keys, without parity bits",
+      "answer": "514f54eb5f9e285561ffc99caf78a34c42b50d6e567e0cd719a7b9ebfa05f994",
+      "k_mac_gives_m_ifd": true,
+      "k_enc_opens_e_ifd": true,
+      "decrypted_e_ifd": "31c2a97d5b80e46f9d1c5e07b3a4f268e05a7741c9d2386bb41f0c93d86e2a57",
+      "title": "Document keys recovered"
+    },
+    {
+      "case": "every parity bit changed",
+      "answer": "504e55eb5f9f285560ffc99caf78a34d42b40c6f567e0cd718a6b8ebfa05f995",
+      "k_mac_gives_m_ifd": true,
+      "k_enc_opens_e_ifd": true,
+      "decrypted_e_ifd": "31c2a97d5b80e46f9d1c5e07b3a4f268e05a7741c9d2386bb41f0c93d86e2a57",
+      "title": "Document keys recovered"
+    },
+    {
+      "case": "K_MAC twice",
+      "answer": "43b50d6e577f0dd619a7b9eafb04f89443b50d6e577f0dd619a7b9eafb04f894",
+      "k_mac_gives_m_ifd": true,
+      "k_enc_opens_e_ifd": false,
+      "decrypted_e_ifd": "a35b1d35aaeb03ff80e89f013d4c9771061b68d4d342ef16b012ad7da54bd72d",
+      "title": "K_MAC is right, but K_Enc is wrong"
+    },
+    {
+      "case": "K_Enc twice",
+      "answer": "514f54ea5e9e295461fec89dae79a24c514f54ea5e9e295461fec89dae79a24c",
+      "k_mac_gives_m_ifd": false,
+      "k_enc_opens_e_ifd": true,
+      "decrypted_e_ifd": "31c2a97d5b80e46f9d1c5e07b3a4f268e05a7741c9d2386bb41f0c93d86e2a57",
+      "title": "K_Enc is right, but K_MAC is wrong"
+    },
+    {
+      "case": "the wrong order",
+      "answer": "43b50d6e577f0dd619a7b9eafb04f894514f54ea5e9e295461fec89dae79a24c",
+      "k_mac_gives_m_ifd": false,
+      "k_enc_opens_e_ifd": false,
+      "decrypted_e_ifd": "a35b1d35aaeb03ff80e89f013d4c9771061b68d4d342ef16b012ad7da54bd72d",
+      "title": "Both keys are wrong"
+    },
+    {
+      "case": "the keys for a birth one day later",
+      "answer": "2aa38bdc3413aa954494e2222e7a3f98dd25a93a9e96897836be3ca4a72eef26",
+      "k_mac_gives_m_ifd": false,
+      "k_enc_opens_e_ifd": false,
+      "decrypted_e_ifd": "31ab09f49a18b9c77a665efe78aabbe873767899a26ed96aa7085b75628328d3",
+      "title": "Both keys are wrong"
+    },
+    {
+      "case": "K_MAC with one other bit",
+      "answer": "514f54ea5e9e295461fec89dae79a24c41b50d6e577f0dd619a7b9eafb04f894",
+      "k_mac_gives_m_ifd": false,
+      "k_enc_opens_e_ifd": true,
+      "decrypted_e_ifd": "31c2a97d5b80e46f9d1c5e07b3a4f268e05a7741c9d2386bb41f0c93d86e2a57",
+      "title": "K_Enc is right, but K_MAC is wrong"
+    },
+    {
+      "case": "K_MAC with one other bit in its second half",
+      "answer": "514f54ea5e9e295461fec89dae79a24c43b50d6e577f0dd619a7b9eafb04f896",
+      "k_mac_gives_m_ifd": false,
+      "k_enc_opens_e_ifd": true,
+      "decrypted_e_ifd": "31c2a97d5b80e46f9d1c5e07b3a4f268e05a7741c9d2386bb41f0c93d86e2a57",
+      "title": "K_Enc is right, but K_MAC is wrong"
+    },
+    {
+      "case": "K_Enc with one other bit",
+      "answer": "534f54ea5e9e295461fec89dae79a24c43b50d6e577f0dd619a7b9eafb04f894",
+      "k_mac_gives_m_ifd": true,
+      "k_enc_opens_e_ifd": false,
+      "decrypted_e_ifd": "bc1c32f093c60327619cc343406e63a2cd34c3d10d2067c214813318d6a14b99",
+      "title": "K_MAC is right, but K_Enc is wrong"
+    },
+    {
+      "case": "K_Enc with one other bit in its second half",
+      "answer": "514f54ea5e9e295461fec89dae79a2cc43b50d6e577f0dd619a7b9eafb04f894",
+      "k_mac_gives_m_ifd": true,
+      "k_enc_opens_e_ifd": false,
+      "decrypted_e_ifd": "f7bb62a2d65fe7bb751834efd9e110cd7736d0a63080d24dfd022cb97ef3d61c",
+      "title": "K_MAC is right, but K_Enc is wrong"
+    },
+    {
+      "case": "no check digits",
+      "answer": "b101b06e7b522c13cc06dd83ae29b38a84eb972cfa77f0d6c90d70326c2b43ca",
+      "k_mac_gives_m_ifd": false,
+      "k_enc_opens_e_ifd": false,
+      "decrypted_e_ifd": "a0a418fae22e8f089f66a8802dec4b87ebfce99ea50e19fac6b0da11b09f7c71",
+      "title": "Both keys are wrong"
+    },
+    {
+      "case": "the key seed and zeros",
+      "answer": "033c7bf243eef88741d00fbc83fc7f1300000000000000000000000000000000",
+      "k_mac_gives_m_ifd": false,
+      "k_enc_opens_e_ifd": false,
+      "decrypted_e_ifd": "3015ec33947a33fc9512b672863c0b21d18a3adc24f1e5b4c263b3fe5b8384a5",
+      "title": "Both keys are wrong"
+    },
+    {
+      "case": "32 zero bytes",
+      "answer": "0000000000000000000000000000000000000000000000000000000000000000",
+      "k_mac_gives_m_ifd": false,
+      "k_enc_opens_e_ifd": false,
+      "decrypted_e_ifd": "6e9828b6c4a94e49b6cf1306be8d6eb9b115b3e48b3e98f28c584e5a4eb8fb58",
+      "title": "Both keys are wrong"
+    },
+    {
+      "case": "the recorded message itself",
+      "answer": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b",
+      "k_mac_gives_m_ifd": false,
+      "k_enc_opens_e_ifd": false,
+      "decrypted_e_ifd": "a9436107131e7f86e606db9450812fa5bf02ac65c6f6726dda43d91a579abd8b",
+      "title": "Both keys are wrong"
+    }
+  ],
+  "rules": {
+    "answers": [
+      {
+        "case": "nothing",
+        "answer": null,
+        "refused": "must return 32 bytes: K_Enc and then K_MAC"
+      },
+      {
+        "case": "a number",
+        "answer": 7,
+        "refused": "must return 32 bytes: K_Enc and then K_MAC"
+      },
+      {
+        "case": "hexadecimal text",
+        "answer": "514f54ea5e9e295461fec89dae79a24c43b50d6e577f0dd619a7b9eafb04f894",
+        "refused": "must return 32 bytes: K_Enc and then K_MAC"
+      },
+      {
+        "case": "a list of two keys",
+        "answer": [
+          {
+            "hex": "514f54ea5e9e295461fec89dae79a24c"
+          },
+          {
+            "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+          }
+        ],
+        "refused": "must return 32 bytes: K_Enc and then K_MAC"
+      },
+      {
+        "case": "a list of numbers",
+        "answer": [
+          81,
+          79,
+          84,
+          234,
+          94,
+          158,
+          41,
+          84,
+          97,
+          254,
+          200,
+          157,
+          174,
+          121,
+          162,
+          76,
+          67,
+          181,
+          13,
+          110,
+          87,
+          127,
+          13,
+          214,
+          25,
+          167,
+          185,
+          234,
+          251,
+          4,
+          248,
+          148
+        ],
+        "refused": "must return 32 bytes: K_Enc and then K_MAC"
+      },
+      {
+        "case": "a dictionary",
+        "answer": {
+          "k_enc": {
+            "hex": "514f54ea5e9e295461fec89dae79a24c"
+          },
+          "k_mac": {
+            "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+          }
+        },
+        "refused": "must return 32 bytes: K_Enc and then K_MAC"
+      },
+      {
+        "case": "no bytes",
+        "answer": {
+          "hex": ""
+        },
+        "refused": "and you returned 0."
+      },
+      {
+        "case": "one key",
+        "answer": {
+          "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+        },
+        "refused": "and you returned 16."
+      },
+      {
+        "case": "one byte too few",
+        "answer": {
+          "hex": "514f54ea5e9e295461fec89dae79a24c43b50d6e577f0dd619a7b9eafb04f8"
+        },
+        "refused": "and you returned 31."
+      },
+      {
+        "case": "one byte too many",
+        "answer": {
+          "hex": "514f54ea5e9e295461fec89dae79a24c43b50d6e577f0dd619a7b9eafb04f89400"
+        },
+        "refused": "and you returned 33."
+      },
+      {
+        "case": "two complete SHA-1 values",
+        "answer": {
+          "hex": "514f54ea5e9e295461fec89dae79a24c0000000043b50d6e577f0dd619a7b9eafb04f89400000000"
+        },
+        "refused": "and you returned 40."
+      }
+    ],
+    "calls": [
+      {
+        "method": "info",
+        "arguments": [],
+        "refused": null
+      },
+      {
+        "method": "info",
+        "arguments": [
+          null
+        ],
+        "refused": null
+      },
+      {
+        "method": "info",
+        "arguments": [
+          "please"
+        ],
+        "refused": "Call oracle.info() with nothing between the parentheses."
+      },
+      {
+        "method": "info",
+        "arguments": [
+          0
+        ],
+        "refused": "Call oracle.info() with nothing between the parentheses."
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [],
+        "refused": "needs a list of keys and then the message"
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          [
+            {
+              "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+            }
+          ]
+        ],
+        "refused": "needs a list of keys and then the message"
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          {
+            "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+          },
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b"
+          }
+        ],
+        "refused": "needs a list of keys and then the message"
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          [
+            {
+              "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+            }
+          ],
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b"
+          },
+          1
+        ],
+        "refused": "needs a list of keys and then the message"
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          [],
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b"
+          }
+        ],
+        "refused": "takes 1 to 1000 keys in one call, and you sent 0."
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          {
+            "times": 1001,
+            "item": {
+              "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+            }
+          },
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b"
+          }
+        ],
+        "refused": "takes 1 to 1000 keys in one call, and you sent 1001."
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          {
+            "times": 1000,
+            "item": {
+              "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+            }
+          },
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b"
+          }
+        ],
+        "refused": null
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          [
+            {
+              "hex": "43b50d6e577f0dd619a7b9eafb04f89400000000"
+            }
+          ],
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b"
+          }
+        ],
+        "refused": "Each key must be 16 bytes. SHA-1 returns 20 bytes"
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          [
+            {
+              "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+            },
+            {
+              "hex": "43b50d6e577f0dd619a7b9eafb04f8"
+            }
+          ],
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b"
+          }
+        ],
+        "refused": "Each key must be 16 bytes. SHA-1 returns 20 bytes"
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          [
+            "KKKKKKKKKKKKKKKK"
+          ],
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b"
+          }
+        ],
+        "refused": "Each key must be 16 bytes. SHA-1 returns 20 bytes"
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          [
+            {
+              "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+            }
+          ],
+          {
+            "hex": ""
+          }
+        ],
+        "refused": "The message must be 1 to 64 bytes"
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          [
+            {
+              "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+            }
+          ],
+          {
+            "hex": "00"
+          }
+        ],
+        "refused": null
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          [
+            {
+              "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+            }
+          ],
+          {
+            "hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "refused": null
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          [
+            {
+              "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+            }
+          ],
+          {
+            "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "refused": "The message must be 1 to 64 bytes"
+      },
+      {
+        "method": "retail_mac",
+        "arguments": [
+          [
+            {
+              "hex": "43b50d6e577f0dd619a7b9eafb04f894"
+            }
+          ],
+          "E_IFD"
+        ],
+        "refused": "The message must be 1 to 64 bytes"
+      },
+      {
+        "method": "decrypt",
+        "arguments": [
+          {
+            "hex": "514f54ea5e9e295461fec89dae79a24c"
+          }
+        ],
+        "refused": "needs one key and then the ciphertext"
+      },
+      {
+        "method": "decrypt",
+        "arguments": [
+          {
+            "hex": "514f54ea5e9e295461fec89dae79a24c"
+          },
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b"
+          },
+          1
+        ],
+        "refused": "needs one key and then the ciphertext"
+      },
+      {
+        "method": "decrypt",
+        "arguments": [
+          [
+            {
+              "hex": "514f54ea5e9e295461fec89dae79a24c"
+            }
+          ],
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b"
+          }
+        ],
+        "refused": "The key must be 16 bytes. SHA-1 returns 20 bytes"
+      },
+      {
+        "method": "decrypt",
+        "arguments": [
+          {
+            "hex": "514f54ea5e9e295461fec89dae79a24c00000000"
+          },
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b"
+          }
+        ],
+        "refused": "The key must be 16 bytes. SHA-1 returns 20 bytes"
+      },
+      {
+        "method": "decrypt",
+        "arguments": [
+          {
+            "hex": "514f54ea5e9e295461fec89dae79a24c"
+          },
+          null
+        ],
+        "refused": "The ciphertext must be 1 to 64 bytes"
+      },
+      {
+        "method": "decrypt",
+        "arguments": [
+          {
+            "hex": "514f54ea5e9e295461fec89dae79a24c"
+          },
+          {
+            "hex": ""
+          }
+        ],
+        "refused": "The ciphertext must be 1 to 64 bytes"
+      },
+      {
+        "method": "decrypt",
+        "arguments": [
+          {
+            "hex": "514f54ea5e9e295461fec89dae79a24c"
+          },
+          {
+            "hex": "ae83a8451360e4ddc15ddef7"
+          }
+        ],
+        "refused": "whole blocks of 8 bytes, and you sent 12 bytes."
+      },
+      {
+        "method": "decrypt",
+        "arguments": [
+          {
+            "hex": "514f54ea5e9e295461fec89dae79a24c"
+          },
+          {
+            "hex": "ae83a8451360e4dd"
+          }
+        ],
+        "refused": null
+      },
+      {
+        "method": "decrypt",
+        "arguments": [
+          {
+            "hex": "514f54ea5e9e295461fec89dae79a24c"
+          },
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8bae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8b"
+          }
+        ],
+        "refused": null
+      },
+      {
+        "method": "decrypt",
+        "arguments": [
+          {
+            "hex": "514f54ea5e9e295461fec89dae79a24c"
+          },
+          {
+            "hex": "ae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8bae83a8451360e4ddc15ddef7aeb5b315bd19e00d2d2e6a5115ccb60e00155a8bae83a8451360e4dd"
+          }
+        ],
+        "refused": "The ciphertext must be 1 to 64 bytes"
+      }
+    ]
+  }
+}

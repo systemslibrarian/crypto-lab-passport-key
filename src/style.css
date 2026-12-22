@@ -111,23 +111,23 @@ body {
   padding: 0 clamp(1rem, 3vw, 2rem) 3rem;
 }
 
-#app p {
+#app p:where(:not(#challenge *)) {
   margin: 0 0 0.9rem;
 }
 
-#app h2 {
+#app h2:where(:not(#challenge *)) {
   margin: 0 0 0.5rem;
   font-size: clamp(1.15rem, 2.2vw, 1.4rem);
   line-height: 1.25;
 }
 
-#app h3 {
+#app h3:where(:not(#challenge *)) {
   margin: 1.6rem 0 0.6rem;
   font-size: 1.02rem;
   letter-spacing: 0.01em;
 }
 
-#app h4 {
+#app h4:where(:not(#challenge *)) {
   margin: 1.1rem 0 0.4rem;
   font-size: 0.92rem;
   letter-spacing: 0.04em;
@@ -137,13 +137,13 @@ body {
 
 /* An inline link keeps a persistent underline: colour alone is not a
    distinction (WCAG 1.4.1). */
-#app a {
+#app a:where(:not(#challenge *)) {
   color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
-#app a:hover {
+#app a:where(:not(#challenge *)):hover {
   text-decoration-thickness: 2px;
 }
 
@@ -362,7 +362,7 @@ body {
   letter-spacing: 0.02em;
 }
 
-.field {
+.field:where(:not(#challenge *)) {
   display: grid;
   grid-template-columns: minmax(8rem, 14rem) 1fr;
   gap: 0.3rem 0.9rem;
@@ -370,7 +370,7 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-.field:last-child {
+.field:where(:not(#challenge *)):last-child {
   border-bottom: none;
 }
 
@@ -395,7 +395,7 @@ body {
 }
 
 @media (max-width: 560px) {
-  .field {
+  .field:where(:not(#challenge *)) {
     grid-template-columns: 1fr;
   }
 }
@@ -499,7 +499,7 @@ tbody tr:last-child td {
  *
  * Every verdict carries an icon, a word and a colour. Never colour alone.
  */
-.verdict {
+.verdict:where(:not(#challenge *)) {
   display: flex;
   align-items: flex-start;
   gap: 0.55rem;
@@ -581,7 +581,7 @@ tbody tr:last-child td {
 
 /* ── Controls ─────────────────────────────────────────────────────────────── */
 
-#app button {
+#app button:where(:not(#challenge *)) {
   font: inherit;
   cursor: pointer;
   border-radius: 8px;
@@ -593,12 +593,12 @@ tbody tr:last-child td {
   transition: background 0.15s, border-color 0.15s;
 }
 
-#app button:hover:not(:disabled) {
+#app button:where(:not(#challenge *)):hover:not(:disabled) {
   background: var(--surface-2);
   border-color: var(--accent);
 }
 
-#app button:disabled {
+#app button:where(:not(#challenge *)):disabled {
   /* A lightness step, not opacity — see --text-dim. A disabled control is
      exempt from 1.4.3 and 1.4.11, but it still has to be readable. */
   color: var(--text-dim);
@@ -627,8 +627,8 @@ tbody tr:last-child td {
   align-items: center;
 }
 
-#app input[type='text'],
-#app input[type='number'] {
+#app input:where(:not(#challenge *))[type='text'],
+#app input:where(:not(#challenge *))[type='number'] {
   font-family: var(--mono);
   font-size: 0.92rem;
   padding: 0.42rem 0.6rem;
@@ -648,7 +648,7 @@ tbody tr:last-child td {
 
 /* A styled select needs `appearance: none` plus a custom chevron, or the
    platform control ignores the palette entirely. */
-#app select {
+#app select:where(:not(#challenge *)) {
   appearance: none;
   font: inherit;
   font-size: 0.9rem;
@@ -839,14 +839,14 @@ tbody tr:last-child td {
 
 /* ── Disclosures ──────────────────────────────────────────────────────────── */
 
-details {
+details:where(:not(#challenge *)) {
   margin: 0.9rem 0;
   border: 1px solid var(--border);
   border-radius: 9px;
   background: var(--surface-2);
 }
 
-summary {
+summary:where(:not(#challenge *)) {
   cursor: pointer;
   padding: 0.55rem 0.9rem;
   font-size: 0.9rem;
@@ -855,7 +855,7 @@ summary {
   border-radius: 9px;
 }
 
-details[open] summary {
+details:where(:not(#challenge *))[open] summary {
   border-bottom: 1px solid var(--border);
   border-radius: 9px 9px 0 0;
 }
@@ -960,6 +960,54 @@ cite {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* ── Student Challenge ────────────────────────────────────────────────────── */
+
+/* The shared panel brings its own stylesheet. That is why the rules above for
+   plain elements, .field and .verdict skip everything inside #challenge. */
+.challenge-callout {
+  margin: 0 0 1.5rem;
+  background: color-mix(in oklab, var(--accent) 6%, var(--bg));
+}
+
+.challenge-callout a {
+  font-weight: 700;
+}
+
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: color-mix(in srgb, var(--control-border) 80%, var(--text));
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--pass);
+  --student-ok-bg: color-mix(in oklab, var(--pass) 12%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--alarm);
+  --student-warning-bg: color-mix(in oklab, var(--alarm) 14%, var(--surface));
+  --student-alarm: var(--fail);
+  --student-alarm-bg: color-mix(in oklab, var(--fail) 12%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+}
+
+/* The sticky site header must not cover the title when a link opens the panel. */
+.challenge-shell,
+#challenge {
+  scroll-margin-top: 5rem;
 }
 
 #further-reading, #further-reading * { box-sizing: border-box; }

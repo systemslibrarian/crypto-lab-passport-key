@@ -43,7 +43,7 @@ test('the tablist is operable from the keyboard', async ({ page }) => {
     'true'
   );
   await page.keyboard.press('End');
-  await expect(page.getByRole('tab', { name: /What Replaced It/ })).toHaveAttribute(
+  await expect(page.getByRole('tab', { name: 'Challenge', exact: true })).toHaveAttribute(
     'aria-selected',
     'true'
   );
