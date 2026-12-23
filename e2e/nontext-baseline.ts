@@ -19,8 +19,9 @@
  * arithmetically against every threshold before it was written: every control
  * boundary is `--control-border` at 4.25:1 on `--surface` (never `--border`,
  * the 1.4:1 decorative divider that produces this fleet's recurring 1.78:1
- * button), `.tab-btn:hover` is given an accent edge in the same rule that
- * repaints its fill so a hover cannot become a 1.07:1 control, and the
+ * button), a hovered tab of the exhibit strip keeps its own `--control-border`
+ * top and left edge while its fill is repainted, so a hover cannot become a
+ * 1.07:1 control, and the
  * `.btn-primary` fill clears 3:1 against the surfaces it sits on.
  *
  * A run with `NT_BASELINE_CAPTURE=1` set prints every finding through this

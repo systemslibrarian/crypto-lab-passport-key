@@ -103,7 +103,11 @@ function wireTabs(): void {
   const all = names();
   for (const name of all) {
     const tab = tabOf(name);
-    tab.addEventListener('click', () => activateByHand(name));
+    // A click also brings the panel's top to just under the sticky top bar (its scroll-margin-top).
+    tab.addEventListener('click', () => {
+      activateByHand(name);
+      panelOf(name).scrollIntoView({ block: 'start' });
+    });
     tab.addEventListener('keydown', (event: KeyboardEvent) => {
       const index = all.indexOf(name);
       let next: PanelName | null = null;

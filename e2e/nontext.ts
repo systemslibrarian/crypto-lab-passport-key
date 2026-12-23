@@ -16,10 +16,11 @@ import type { Page } from '@playwright/test';
  * what the overrides leave of it, and that is what this oracle measures
  * rather than trusts. Four shapes on this page are at risk: `.btn-primary`
  * paints its border the SAME colour as its own accent fill, so it has no edge
- * of its own and lives or dies by fill-versus-surround; `.tab-btn:hover`
- * repaints its fill and so is given an accent edge in the same rule, because
- * a repainted fill with no boundary is the 1.07:1 control this fleet keeps
- * shipping on tab hovers; `input[aria-invalid="true"]` recolours to `--fail`
+ * of its own and lives or dies by fill-versus-surround; a hovered
+ * `.exhibit-strip-item` (the tabs) repaints its fill and keeps its own
+ * `--control-border` top and left edge, because a repainted fill with no
+ * boundary is the 1.07:1 control this fleet keeps shipping on tab hovers;
+ * `input[aria-invalid="true"]` recolours to `--fail`
  * at 2px, a state only the drive reaches by typing an invalid date; and
  * `.meter` plus `.meter-fill`, the search progress bar, whose boundary is the
  * only thing separating an empty meter from the page.
@@ -502,20 +503,21 @@ export async function auditNonText(page: Page, within = 'body *'): Promise<NonTe
       // delineated by one side only — elsewhere in this fleet that reported
       // 1.12:1 for a selected tab whose entire boundary was a 3px
       // `border-bottom` underline, the ARIA tab pattern's normal delineator.
-      // This lab's tabs paint all four sides today and its panels carry a
-      // single-sided `border-top` where they meet the tab strip; the per-side
-      // walk is what keeps either an implementation detail rather than a
-      // load-bearing assumption.
+      // This lab's tabs are the cells of the exhibit strip: each paints its
+      // top and left side in `--control-border` and a 3px bottom underline
+      // that is coloured only on the selected tab; the per-side walk is what
+      // keeps that an implementation detail rather than a load-bearing
+      // assumption.
       //
       // A side also has to be OPAQUE ENOUGH TO PAINT. `border: 1px solid
       // transparent` is a layout spacer, not a delineator — it reserves the
-      // 1px a coloured state will later occupy so nothing shifts. This page
-      // paints a real `--control-border` on every tab in every state rather
-      // than using a transparent spacer, so the clause is currently inert
-      // here — it stays because the alternative is a rule that silently
-      // counts a layout spacer as a delineator, and the day a `border: 1px
-      // solid transparent` appears on a control that is how it would report
-      // 1.00:1 while looking fine.
+      // 1px a coloured state will later occupy so nothing shifts. The strip's
+      // unselected tabs carry exactly such a spacer, a transparent 3px bottom
+      // border, so this clause is live here: those tabs are judged by their
+      // painted `--control-border` top and left sides, never by the spacer.
+      // Without it a layout spacer would count as a delineator, and a control
+      // whose only border is transparent would report 1.00:1 while looking
+      // fine.
       const SIDES = ['top', 'right', 'bottom', 'left'] as const;
       const paintedSides = SIDES.filter((side) => {
         if (parseFloat(cs.getPropertyValue(`border-${side}-width`) || '0') <= 0) return false;
