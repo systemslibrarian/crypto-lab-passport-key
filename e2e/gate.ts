@@ -201,12 +201,14 @@ export async function assertSingleBanner(page: Page): Promise<void> {
 /**
  * List semantics survive their styling.
  *
- * This lab's one list is exhibit 6's set of links to the labs that actually
- * build a password-authenticated key exchange, and `replacement.ts` gives it
+ * Exhibit 6's set of links to the labs that actually build a
+ * password-authenticated key exchange is a list, and `replacement.ts` gives it
  * an explicit `role="list"` with `role="listitem"` on each child — the
  * documented compensation for a `list-style: none` that makes Safari and
- * VoiceOver drop the implicit role. So here an explicit role on a list is the
- * fix rather than the defect. What is asserted is therefore the SHAPE of that
+ * VoiceOver drop the implicit role. The generated Further reading and Related
+ * demos lists after `<main>` carry the same explicit `role="list"`. So here an
+ * explicit role on a list is the fix rather than the defect. What is asserted
+ * is therefore the SHAPE of that
  * fix: any explicit role on a `ul`/`ol` must be `list` (any other value
  * orphans every `<li>` under it), and a `role="list"` must never sit on an
  * empty element, because axe applies `aria-required-children` to the explicit

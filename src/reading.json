@@ -5,7 +5,7 @@
     "doi": "10.1109/securecomm.2005.59",
     "catalogId": "EP2005-0095",
     "checkedUtc": "2026-12-23",
-    "note": "Analyses the privacy and security of e-passports under the ICAO standard; Exhibit 4 quotes its estimate of about 52 bits of entropy for Basic Access Control keys and its warning that the document number is not kept secret, and the Challenge card links it."
+    "note": "Analyses the privacy and security of e-passports under the ICAO standard; Exhibit 4 quotes its 2005 estimate of about 52 bits of entropy for Basic Access Control keys under the United States numbering of that time, and its point that the document number is not treated as a secret; the Challenge card links it."
   },
   {
     "label": "Low-entropy access keys in the European e-passport",
