@@ -24,6 +24,99 @@
       "catalogRowAtCheck": null,
       "citation": "D. Eastlake 3rd, P. Jones. US Secure Hash Algorithm 1 (SHA1). RFC 3174, 2001.",
       "catalogSearchNote": "No matching row returned by DOI and defining-title searches over both bounded halves of the catalog. Publisher metadata verified; catalog identity remains unresolved."
+    },
+    {
+      "catalogId": "EP2005-0095",
+      "doi": "10.1109/securecomm.2005.59",
+      "title": "Security and Privacy Issues in E-passports",
+      "authors": [
+        "Ari Juels",
+        "David Molnar",
+        "David Wagner"
+      ],
+      "year": 2005,
+      "venue": "First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SECURECOMM'05)",
+      "citation": "Ari Juels, David Molnar and David Wagner. Security and Privacy Issues in E-passports. First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SecureComm), IEEE, 2005.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/securecomm.2005.59",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title and first author matched the Master Catalog row. The catalog and the conference give 2005; OpenAlex dates the DOI record 2006-03-22 (its ePrint 2005/095 record is 2005). The note follows the OpenAlex abstract and the passages that Exhibit 4 already quotes from the paper."
+    },
+    {
+      "catalogId": "CL15068",
+      "doi": "10.1007/11908739_11",
+      "title": "Crossing Borders: Security and Privacy Issues of the European e-Passport",
+      "authors": [
+        "Jaap-Henk Hoepman",
+        "Engelbert Hubbers",
+        "Bart Jacobs",
+        "Martijn Oostdijk",
+        "Ronny Wichers Schreur"
+      ],
+      "year": 2006,
+      "publisher": "Springer",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "152-167",
+      "citation": "Jaap-Henk Hoepman, Engelbert Hubbers, Bart Jacobs, Martijn Oostdijk and Ronny Wichers Schreur. Crossing Borders: Security and Privacy Issues of the European e-Passport. Lecture Notes in Computer Science, Springer, 2006.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11908739_11",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "The Master Catalog row carries the arXiv DOI 10.48550/arxiv.0801.3930 (2008); OpenAlex resolves that DOI to this same work and gives the published Springer DOI, used here. Title and first author matched. OpenAlex has no abstract; the note follows the OpenAlex keywords (low entropy, access control) and its full-text index, which contains basic access control, entropy, document number, issued sequentially, Dutch, eavesdrop and offline."
+    },
+    {
+      "catalogId": "CL29680",
+      "doi": "10.1109/tc.2008.80",
+      "title": "Cryptanalysis with COPACOBANA",
+      "authors": [
+        "Tim Güneysu",
+        "Timo Kasper",
+        "Martin Novotný",
+        "Christof Paar",
+        "Andy Rupp"
+      ],
+      "year": 2008,
+      "publisher": "IEEE",
+      "venue": "IEEE Transactions on Computers",
+      "volume": "57",
+      "issue": "11",
+      "pages": "1498-1513",
+      "citation": "Tim Güneysu, Timo Kasper, Martin Novotný, Christof Paar and Andy Rupp. Cryptanalysis with COPACOBANA. IEEE Transactions on Computers 57(11), 2008.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tc.2008.80",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. The note follows the OpenAlex abstract."
+    },
+    {
+      "catalogId": "CL15581",
+      "doi": "10.1007/978-3-642-14577-3_5",
+      "title": "A Traceability Attack against e-Passports",
+      "authors": [
+        "Tom Chothia",
+        "Vitaliy Smirnov"
+      ],
+      "year": 2010,
+      "publisher": "Springer",
+      "venue": "Financial Cryptography and Data Security (FC 2010), Lecture Notes in Computer Science 6052",
+      "pages": "20-34",
+      "citation": "Tom Chothia and Vitaliy Smirnov. A Traceability Attack against e-Passports. Financial Cryptography and Data Security (FC 2010), Lecture Notes in Computer Science 6052, Springer, 2010.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-14577-3_5",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title and first author matched the Master Catalog row, which has no year; OpenAlex gives 2010, and its repository record names FC 2010, LNCS 6052, pp. 20-34. OpenAlex has no abstract; the note follows the title and the OpenAlex keywords (traceability attack, replay attacks, identity tracking)."
+    },
+    {
+      "catalogId": "EP2009-0624",
+      "doi": "10.1007/978-3-642-04474-8_3",
+      "title": "Security Analysis of the PACE Key-Agreement Protocol",
+      "authors": [
+        "Jens Bender",
+        "Marc Fischlin",
+        "Dennis Kügler"
+      ],
+      "year": 2009,
+      "publisher": "Springer",
+      "venue": "Information Security (ISC 2009), Lecture Notes in Computer Science",
+      "pages": "33-48",
+      "citation": "Jens Bender, Marc Fischlin and Dennis Kügler. Security Analysis of the PACE Key-Agreement Protocol. Information Security (ISC 2009), Lecture Notes in Computer Science, Springer, 2009.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-04474-8_3",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row (the catalog writes Kuegler). OpenAlex has no abstract; the note follows the title and the OpenAlex keywords (authenticated key agreement, password authentication, machine-readable travel documents)."
     }
   ]
 }

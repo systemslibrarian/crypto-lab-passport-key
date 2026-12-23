@@ -242,22 +242,6 @@ ICAO publishes Doc 9303 free of charge. It is **not** included in this repositor
 not be: download the parts you want from ICAO's own site. The tests carry only the values
 reproduced below, as test data.
 
-## Related Demos
-
-- [PAKE Gate](https://systemslibrarian.github.io/crypto-lab-pake-gate/) — SRP-6a, J-PAKE,
-  CPace and Dragonfly side by side. The contrast this lab draws: a passive transcript gives
-  an observer no direct offline password test.
-- [SPAKE Gate](https://systemslibrarian.github.io/crypto-lab-spake-gate/) — one PAKE in
-  detail, including exactly what an eavesdropper can and cannot grind.
-- [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) — an augmented
-  PAKE (RFC 9807) where even the server never holds the password.
-- [Feistel Forge](https://systemslibrarian.github.io/crypto-lab-feistel-forge/) — DES round
-  by round, with the meet-in-the-middle limit on two-key Triple-DES this lab's cipher
-  inherits.
-- [bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/) — the other
-  half of the answer: when a key must come from something guessable, a salt and a
-  deliberately large work factor are what make each guess expensive.
-
 ## Build & Verify
 
 Vite + TypeScript, static, no backend. **180 Vitest tests** across ten files, 19 of them for the
@@ -327,18 +311,37 @@ and the kit decide them alike.
 two — the catalog registry, every sibling lab's config, and what was actually listening.
 Port 4245 passed the first two and turned out to be serving another lab.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **E-passport analysis quoted in Exhibit 4.** Ari Juels, David Molnar and David Wagner. Security and Privacy Issues in E-passports. First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SecureComm), IEEE, 2005. [doi:10.1109/securecomm.2005.59](https://doi.org/10.1109/securecomm.2005.59). Analyses the privacy and security of e-passports under the ICAO standard; Exhibit 4 quotes its estimate of about 52 bits of entropy for Basic Access Control keys and its warning that the document number is not kept secret, and the Challenge card links it.
+- **Low-entropy access keys in the European e-passport.** Jaap-Henk Hoepman, Engelbert Hubbers, Bart Jacobs, Martijn Oostdijk and Ronny Wichers Schreur. Crossing Borders: Security and Privacy Issues of the European e-Passport. Lecture Notes in Computer Science, Springer, 2006. [doi:10.1007/11908739_11](https://doi.org/10.1007/11908739_11). Examines the first European e-passports, with Dutch documents as the example, including how document numbers issued in sequence lower the entropy of the Basic Access Control keys; it is Exhibit 4's point that a number which is not uniformly chosen gives fewer guesses than the formula counts.
+- **Exhaustive search in hardware, including an e-passport attack.** Tim Güneysu, Timo Kasper, Martin Novotný, Christof Paar and Andy Rupp. Cryptanalysis with COPACOBANA. IEEE Transactions on Computers 57(11), 2008. [doi:10.1109/tc.2008.80](https://doi.org/10.1109/tc.2008.80). Describes exhaustive key searches on a cluster of 120 FPGAs and demonstrates an attack on a security mechanism of the electronic passport; compare it with the offline search that Exhibit 5 runs in one browser worker and that the Challenge asks you to write.
+- **Traceability attack by replayed messages.** Tom Chothia and Vitaliy Smirnov. A Traceability Attack against e-Passports. Financial Cryptography and Data Security (FC 2010), Lecture Notes in Computer Science 6052, Springer, 2010. [doi:10.1007/978-3-642-14577-3_5](https://doi.org/10.1007/978-3-642-14577-3_5). Presents a traceability attack on e-passports that replays recorded messages to recognise a passport again; it is a second use, beside the key search, of the kind of recording that Exhibit 3's eavesdropper column shows.
+- **Security analysis of PACE, the replacement.** Jens Bender, Marc Fischlin and Dennis Kügler. Security Analysis of the PACE Key-Agreement Protocol. Information Security (ISC 2009), Lecture Notes in Computer Science, Springer, 2009. [doi:10.1007/978-3-642-04474-8_3](https://doi.org/10.1007/978-3-642-04474-8_3). Analyses the security of PACE, the password-based key agreement for machine-readable travel documents that Exhibit 6 names as the replacement for Basic Access Control; the lab names PACE but does not build it.
 - **Historical SHA-1 component.** D. Eastlake 3rd, P. Jones. US Secure Hash Algorithm 1 (SHA1). RFC 3174, 2001. [doi:10.17487/RFC3174](https://doi.org/10.17487/RFC3174). The historical SHA-1 function description used as component background; an Informational RFC.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [PAKE Gate](https://systemslibrarian.github.io/crypto-lab-pake-gate/)
+- [SPAKE Gate](https://systemslibrarian.github.io/crypto-lab-spake-gate/)
+- [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/)
+- [Feistel Forge](https://systemslibrarian.github.io/crypto-lab-feistel-forge/)
+- [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

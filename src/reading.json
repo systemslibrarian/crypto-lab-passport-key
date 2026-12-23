@@ -1,5 +1,45 @@
 [
   {
+    "label": "E-passport analysis quoted in Exhibit 4",
+    "citation": "Ari Juels, David Molnar and David Wagner. Security and Privacy Issues in E-passports. First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SecureComm), IEEE, 2005.",
+    "doi": "10.1109/securecomm.2005.59",
+    "catalogId": "EP2005-0095",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyses the privacy and security of e-passports under the ICAO standard; Exhibit 4 quotes its estimate of about 52 bits of entropy for Basic Access Control keys and its warning that the document number is not kept secret, and the Challenge card links it."
+  },
+  {
+    "label": "Low-entropy access keys in the European e-passport",
+    "citation": "Jaap-Henk Hoepman, Engelbert Hubbers, Bart Jacobs, Martijn Oostdijk and Ronny Wichers Schreur. Crossing Borders: Security and Privacy Issues of the European e-Passport. Lecture Notes in Computer Science, Springer, 2006.",
+    "doi": "10.1007/11908739_11",
+    "catalogId": "CL15068",
+    "checkedUtc": "2026-12-23",
+    "note": "Examines the first European e-passports, with Dutch documents as the example, including how document numbers issued in sequence lower the entropy of the Basic Access Control keys; it is Exhibit 4's point that a number which is not uniformly chosen gives fewer guesses than the formula counts."
+  },
+  {
+    "label": "Exhaustive search in hardware, including an e-passport attack",
+    "citation": "Tim Güneysu, Timo Kasper, Martin Novotný, Christof Paar and Andy Rupp. Cryptanalysis with COPACOBANA. IEEE Transactions on Computers 57(11), 2008.",
+    "doi": "10.1109/tc.2008.80",
+    "catalogId": "CL29680",
+    "checkedUtc": "2026-12-23",
+    "note": "Describes exhaustive key searches on a cluster of 120 FPGAs and demonstrates an attack on a security mechanism of the electronic passport; compare it with the offline search that Exhibit 5 runs in one browser worker and that the Challenge asks you to write."
+  },
+  {
+    "label": "Traceability attack by replayed messages",
+    "citation": "Tom Chothia and Vitaliy Smirnov. A Traceability Attack against e-Passports. Financial Cryptography and Data Security (FC 2010), Lecture Notes in Computer Science 6052, Springer, 2010.",
+    "doi": "10.1007/978-3-642-14577-3_5",
+    "catalogId": "CL15581",
+    "checkedUtc": "2026-12-23",
+    "note": "Presents a traceability attack on e-passports that replays recorded messages to recognise a passport again; it is a second use, beside the key search, of the kind of recording that Exhibit 3's eavesdropper column shows."
+  },
+  {
+    "label": "Security analysis of PACE, the replacement",
+    "citation": "Jens Bender, Marc Fischlin and Dennis Kügler. Security Analysis of the PACE Key-Agreement Protocol. Information Security (ISC 2009), Lecture Notes in Computer Science, Springer, 2009.",
+    "doi": "10.1007/978-3-642-04474-8_3",
+    "catalogId": "EP2009-0624",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyses the security of PACE, the password-based key agreement for machine-readable travel documents that Exhibit 6 names as the replacement for Basic Access Control; the lab names PACE but does not build it."
+  },
+  {
     "doi": "10.17487/RFC3174",
     "citation": "D. Eastlake 3rd, P. Jones. US Secure Hash Algorithm 1 (SHA1). RFC 3174, 2001.",
     "catalogId": null,

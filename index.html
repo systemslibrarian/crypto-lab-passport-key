@@ -214,23 +214,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components and comparisons named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>E-passport analysis quoted in Exhibit 4.</strong> Ari Juels, David Molnar and David Wagner. Security and Privacy Issues in E-passports. First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SecureComm), IEEE, 2005. <a href="https://doi.org/10.1109/securecomm.2005.59" target="_blank" rel="noopener noreferrer">doi:10.1109/securecomm.2005.59</a>. Analyses the privacy and security of e-passports under the ICAO standard; Exhibit 4 quotes its estimate of about 52 bits of entropy for Basic Access Control keys and its warning that the document number is not kept secret, and the Challenge card links it.</li>
+      <li><strong>Low-entropy access keys in the European e-passport.</strong> Jaap-Henk Hoepman, Engelbert Hubbers, Bart Jacobs, Martijn Oostdijk and Ronny Wichers Schreur. Crossing Borders: Security and Privacy Issues of the European e-Passport. Lecture Notes in Computer Science, Springer, 2006. <a href="https://doi.org/10.1007/11908739_11" target="_blank" rel="noopener noreferrer">doi:10.1007/11908739_11</a>. Examines the first European e-passports, with Dutch documents as the example, including how document numbers issued in sequence lower the entropy of the Basic Access Control keys; it is Exhibit 4&#39;s point that a number which is not uniformly chosen gives fewer guesses than the formula counts.</li>
+      <li><strong>Exhaustive search in hardware, including an e-passport attack.</strong> Tim Güneysu, Timo Kasper, Martin Novotný, Christof Paar and Andy Rupp. Cryptanalysis with COPACOBANA. IEEE Transactions on Computers 57(11), 2008. <a href="https://doi.org/10.1109/tc.2008.80" target="_blank" rel="noopener noreferrer">doi:10.1109/tc.2008.80</a>. Describes exhaustive key searches on a cluster of 120 FPGAs and demonstrates an attack on a security mechanism of the electronic passport; compare it with the offline search that Exhibit 5 runs in one browser worker and that the Challenge asks you to write.</li>
+      <li><strong>Traceability attack by replayed messages.</strong> Tom Chothia and Vitaliy Smirnov. A Traceability Attack against e-Passports. Financial Cryptography and Data Security (FC 2010), Lecture Notes in Computer Science 6052, Springer, 2010. <a href="https://doi.org/10.1007/978-3-642-14577-3_5" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-14577-3_5</a>. Presents a traceability attack on e-passports that replays recorded messages to recognise a passport again; it is a second use, beside the key search, of the kind of recording that Exhibit 3&#39;s eavesdropper column shows.</li>
+      <li><strong>Security analysis of PACE, the replacement.</strong> Jens Bender, Marc Fischlin and Dennis Kügler. Security Analysis of the PACE Key-Agreement Protocol. Information Security (ISC 2009), Lecture Notes in Computer Science, Springer, 2009. <a href="https://doi.org/10.1007/978-3-642-04474-8_3" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-04474-8_3</a>. Analyses the security of PACE, the password-based key agreement for machine-readable travel documents that Exhibit 6 names as the replacement for Basic Access Control; the lab names PACE but does not build it.</li>
       <li><strong>Historical SHA-1 component.</strong> D. Eastlake 3rd, P. Jones. US Secure Hash Algorithm 1 (SHA1). RFC 3174, 2001. <a href="https://doi.org/10.17487/RFC3174" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC3174</a>. The historical SHA-1 function description used as component background; an Informational RFC.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
 
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pake-gate/">PAKE Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-spake-gate/">SPAKE Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-opaque-gate/">OPAQUE Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-feistel-forge/">Feistel Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/">Bcrypt Forge</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
 <footer class="scripture-footer">
-        <p class="footer-links">
-          Related demos:
-          <a href="https://systemslibrarian.github.io/crypto-lab-pake-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-pake-gate</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-opaque-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-opaque-gate</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-spake-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-spake-gate</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-feistel-forge/" target="_blank" rel="noopener noreferrer">crypto-lab-feistel-forge</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/" target="_blank" rel="noopener noreferrer">crypto-lab-bcrypt-forge</a>
-        </p>
         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
     </div>

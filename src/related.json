@@ -1,0 +1,22 @@
+[
+  {
+    "id": "pake-gate",
+    "title": "PAKE Gate"
+  },
+  {
+    "id": "spake-gate",
+    "title": "SPAKE Gate"
+  },
+  {
+    "id": "opaque-gate",
+    "title": "OPAQUE Gate"
+  },
+  {
+    "id": "feistel-forge",
+    "title": "Feistel Forge"
+  },
+  {
+    "id": "bcrypt-forge",
+    "title": "Bcrypt Forge"
+  }
+]
