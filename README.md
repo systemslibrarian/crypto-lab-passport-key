@@ -245,7 +245,7 @@ reproduced below, as test data.
 ## Build & Verify
 
 Vite + TypeScript, static, no backend. **180 Vitest tests** across ten files, 19 of them for the
-Challenge, **17 tests for the Python kit**, and **77 Playwright tests** (the WCAG gate at two
+Challenge, **24 tests for the Python kit**, and **77 Playwright tests** (the WCAG gate at two
 viewports, a 44-test claims suite, 17 tests for the Challenge that run real Python in the page, and
 functional flows at desktop and phone width).
 
